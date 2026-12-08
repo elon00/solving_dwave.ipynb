@@ -19,7 +19,4 @@ jobs:
         run: pip install nbconvert jupyter
       - name: Validate notebooks
         run: |
-          for nb in $(find . -name '*.ipynb' -not -path './.git/*'); do
-            echo "Checking $nb"
-            jupyter nbconvert --to notebook --execute --stdout "$nb" > /dev/null
-          done
+          find . -name '*.ipynb' -not -path './.git/*' -exec sh -c 'for nb do echo "Checking $nb"; jupyter nbconvert --to notebook --execute --stdout "$nb" > /dev/null || exit 1; done' sh {} +
